@@ -1,45 +1,40 @@
 <h1 align="center">📚 42-Porto</h1>
-<p align="center">
-  <strong>Projetos desenvolvidos na 42 Porto</strong><br>
-  Formação prática e intensiva em C, Shell, algoritmos e muito mais.
-</p>
+<p align="center"> Projects developed as part of my programming journey at 42Porto </p>
+<p align="center"> Hands-on, intensive training focused on C, Shell scripting, algorithms, Unix and software development.</p>
 
 ---
 
-## 📁 Estrutura
-
 ## 🏊 Piscine
 
-A **Piscine** é uma fase intensiva de 26 dias com foco total em programação em C e Shell. 
-Aqui desenvolvi lógica de programação, pensamento crítico e autonomia — tudo em ambiente Linux.
+The **42Porto Piscine** is an intensive 26-day programming bootcamp focused on learning the fundamentals of C programming andShell scripting through hands-on challenges.
 
-### 🔹 O que vais encontrar:
-
-- **Exercícios práticos em C:** lógica, arrays, ponteiros, funções e recursividade.
-- **Shell script e Unix:** comandos, scripting e gestão de permissões.
+### 🔹 What I explored
+* **C Programming:** Functions, arrays, pointers, recursion and fundamental programming concepts.
+* **Shell Scripting & Unix:** Command-line tools, scripting, file management and permissions.
+* **Problem Solving:** Developing solutions through practical exercises and peer-to-peer learning.
+* **Linux Environment:** Working with the terminal, compiling programs and managing files.<
 ---
 
 ## 🧱 Common Core
 
-A fase **Common Core** expande as competências para projetos mais avançados, focando em algoritmos, estruturas de dados, processos, redes e muito mais.
+The **42 Common Core** builds on these foundations through increasingly complex projects focused on software development, algorithms, memory management, system programming and Unix.
 
-### 📌 Projetos em Destaque:
+### 📌 Featured Projects
 
-| Projeto           | Descrição                                                                                      |
-|-------------------|------------------------------------------------------------------------------------------------|
-| **Libft**         | Recriação de funções da biblioteca C padrão.                                                   |
-| **ft_printf**     | Implementação da função `printf` em C.                                                         |
-| **get_next_line** | Leitura de ficheiros linha a linha, sem usar `fgets` ou `getline`.                             |
-| **Born2beroot**   | Configuração de servidor Linux com UFW, SSH, Sudo e mais.                                      |
-| **Push_swap**     | Algoritmo para ordenar números com pilhas e poucas operações.                                  |
-| **Minitalk**      | Envia mensagens entre processos usando sinais Unix.                                            |
-| **FDF**           | Visualizador 3D de mapas em wireframe a partir de ficheiros com coordenadas.                   |
-| **Philosophers**  | Simula o clássico problema dos filósofos, focando em concorrência e sincronização com threads. |
-| **Minishell**     | Criação de uma shell funcional que interpreta e executa comandos.                              |
+| Project           | Description|
+|-------------------|-----------------------------------------------------------------------------|
+| **Libft**         | Reimplementation of standard C library functions to build a custom library.|
+| **ft_printf**     | Implementation of a custom version of the 'printf' function, including formatted output and variadic arguments.|
+| **get_next_line** | Development of a function that reads a file line by line, handling buffers and memory efficiently.|
+| **Born2beroot**   | Configuration of a secure Linux server, including SSH, UFW, sudo policies and system monitoring.|
+| **Push_swap**     | Development of an efficient sorting algorithm using two stacks and a restricted set of operations.|
+| **Minitalk**      | Implementation of a client-server communication system using Unix signals to exchange messages between processes.|
+| **FDF**           | Development of a wireframe 3D terrain visualization program using coordinate-based map files.|
+| **Philosophers**  | Simulation of the Dining Philosophers problem, exploring threads, concurrency and synchronization.|
 
 ---
 
-## 🛠️ Tecnologias
+## 🛠️ Tecnologies & Tools
 
 ![C](https://img.shields.io/badge/-C-333333?style=flat&logo=c)
 ![Shell Script](https://img.shields.io/badge/-Shell-333333?style=flat&logo=gnu-bash)
@@ -47,7 +42,20 @@ A fase **Common Core** expande as competências para projetos mais avançados, f
 ![Git](https://img.shields.io/badge/-Git-333333?style=flat&logo=git)
 ![Makefile](https://img.shields.io/badge/-Makefile-333333?style=flat)
 
-
 ---
+## 🎯 Technical Skills
 
-<p align="center">✨ Obrigada por visitares o repositório! ✨</p>
+* Low-level programming and software development in C
+* Algorithm design and problem-solving
+* Memory allocation, management and debugging
+* Unix and Linux systems fundamentals
+* Shell scripting and command-line proficiency
+* Process creation and inter-process communication
+* Multithreading, concurrency and synchronization
+* File handling and system-level programming
+* Version control and collaborative development with Git
+* Independent learning, adaptability and technical collaboration
+
+<p align="center">
+  <strong>✨Learning by building, solving problems and continuously pushing my technical boundaries.✨</strong>
+</p>
