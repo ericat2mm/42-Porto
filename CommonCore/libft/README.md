@@ -1,6 +1,6 @@
-# 📚 Libft
+<h1 align="center"> 📚 Libft </h1>
 
-> The first project of the 42 Common Core, focused on recreating essential functions from the standard C library to gain a deeper understanding of their internal implementation and core programming concepts.
+<p align="center"> The first project of the 42 Common Core, focused on recreating essential functions from the standard C library to gain a deeper understanding of their internal implementation and core programming concepts. </p>
 
 ---
 
