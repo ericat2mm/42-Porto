@@ -1,87 +1,111 @@
-# 🧩 push_swap
+<h1 align="center"> 🧩 push_swap </h1>
 
-O **push_swap** é um projeto da 42 School cujo objetivo é ordenar uma lista de inteiros utilizando apenas operações específicas entre duas pilhas — `stack_a` e `stack_b`.
+<h2 align="center"> Sorting algorithm project from the 42 School Common Core. </h2>
 
----
+The objective is to sort a sequence of integers in ascending order using two stacks and a restricted set of operations, while minimising the total number of instructions.
 
-## 📌 Objetivo
+The project focuses on algorithm design, complexity analysis, stack manipulation, parsing and optimization.
 
-- Ordenar uma lista de números inteiros usando apenas operações de pilhas.
-- Respeitar as restrições impostas (sem usar funções de ordenação prontas).
-- Otimizar o número de operações.
-- Utilizar algoritmos eficientes como o algoritmo turco.
+------------------------------------------
 
----
+<h2> 🎯 Project Objectives</h2>
 
-## 🧠 Pseudo-Código Geral
+* Sort a sequence of integers using two stacks: `stack_a` and `stack_b`.
+* Implement sorting logic without using standard sorting functions.
+* Handle different input formats and validate all arguments.
+* Detect invalid input, duplicate values and integer overflow.
+* Optimize the number of operations required to sort the stack.
+* Implemente specialized sorting algorithms for small inputs and an efficient strategy for larger datasets.
 
-1. Declarar ponteiros para `stack_a` e `stack_b`, ambos inicializados como `NULL`.
-2. Tratar os dois tipos de input (string ou múltiplos argumentos).
-3. Converter cada argumento para `long` e adicionar em `stack_a`.
-4. Verificar por:
-   - Erros de sintaxe
-   - Números duplicados
-   - Overflow
-5. Verificar se `stack_a` já está ordenada.
-6. Se não estiver, escolher o algoritmo de ordenação apropriado:
-   - `sort_three`
-   - `sort_five`
-   - `big_sort` (Algoritmo Turco)
+-------------------------------------------
 
----
+<h2> 🧠 Algorithm Overview </h2>
 
-## 🧮 Algoritmo Turco
-
-### → Push de `a` para `b`
-
-- Repetir até que `stack_a` tenha apenas 3 elementos.
-- A cada iteração, selecionar o valor mais barato para mover.
-- Determinar o `target_node` ideal na `stack_b`.
-  - O alvo é o número **mais próximo menor**.
-  - Se não houver, usar o maior da `stack_b`.
-- Calcular o custo total (push_cost):
-  - Distância até o topo de `a`
-  - Distância até o `target_node` em `b`
-
-### → Push de `b` para `a`
-
-- Para cada elemento em `b`, determinar o `target_node` em `a`.
-  - O alvo é o número **mais próximo maior**.
-  - Se não houver, usar o menor da `stack_a`.
-- Repetir até que `stack_b` esteja vazia.
+The program follows a structured workflow:
+   1. Initialize `stack_a` e `stack_b`.
+   2. Parse and validate the input arguments.
+   3. Convert the input values and insert them into `stack_a`.
+   4. Check for syntax errors, duplicate values and integer overflow.
+   5. Verify whether `stack_a` is already sorted.
+   6. Select the appropriate sorting algorithm according to the number of elements:
+      - `sort_three`
+        * specialised algorithm for three elements.
+      - `sort_five`
+        * optimizes approach for small stacks.
+      - `big_sort`
+        * Turkish Algorithm for larger datasets.
+       
+This approach avoids unnecessary operations and adapts the sorting strategy to the size of the input.
 
 ---
 
-## ⚙️ Principais Funções
+<h2> 🧮 Turkish Algorithm </h2>
 
-### 🔍 Algorithm Utils
+The Turkish Algorithm is a cost-based sorting strategy that evaluates the number of operations required to move each element between stacks.
 
-| Função         | Descrição                                                                 |
+Instead of moving elements arbitrarily, the algorithm calculates insertion targets and select the cheapest candidate at each step.
+
+<h3> → Phase 1: Push from `stack_a` to `stack_b`</h3>
+
+* Repeatedly move elements from `stack_a` to `stack_b` until three elements remain in `stack_a`.
+* For each candidate, determine its ideal insertion position in `stack_b`.
+* The target is the closest smaller value in `stack_b` become the target.
+* Calculate the total cost of moving the candidate:
+  - Rotations required in `stack_a`.
+  - Rotations required in `stack_b`.
+  - Combined rotations when both stacks can be rotated simultaneously.
+* Select the element with the lowest total cost and perform the required operations.
+
+<h3> → Phase 2: Sort the remaining elements </h3>
+
+Once only three elements remain in `stack_a`, use the specialised sort_three algorithm to sort them.
+
+<h3> → Phase 3: Push from `stack_b` back to `stack_a`</h3>
+
+* Determine the ideal insertion position in `stack_a` for each element in `stack_b`.
+* The target is the closest larger value.
+* If no large value exists, the smallest value in `stack_a` becomes the target.
+* Calculate the required rotation cost and move the elements back in the correct order.
+* Repeat until `stack_b` is empty.
+
+<h3> → Phase 4: Final alignment</h3>
+   
+Rotate `stack_a` until its smallest element is t the top.
+
+The results is fully sorted stack in ascending order, with the operation out reduced through cost-based movement and combined rotations.
+
+---------------------------------------
+
+<h2> ⚙️ Main Functions </h2>
+
+<h3> 🔍 Algorithm Utilities </h3>
+
+| Function        | Description                                                                 |
 |----------------|--------------------------------------------------------------------------|
-| `stack_size`   | Retorna o tamanho da pilha                                               |
-| `get_biggest`  | Retorna o maior valor da pilha                                           |
-| `sorted`       | Verifica se a pilha está ordenada                                        |
-| `get_position` | Retorna a posição de um valor específico                                 |
+| `stack_size`   | Returns the number of elements in a stack.                               |
+| `get_biggest`  | Finds the largest value in a stack.                                      |
+| `sorted`       | Checks whether the stack is sorted.                                      |
+| `get_position` | Returns the position of a specific value.                                |
 
-### 🧠 Algoritmos
+<h3> 🧠 Sorting Algorithms </h3>
 
-| Função        | Descrição                                                                 |
-|---------------|--------------------------------------------------------------------------|
-| `sort_three`  | Ordena 3 elementos com rotações e swaps                                   |
-| `sort_five`   | Usa `stack_b` para isolar o maior/menor e usa `sort_three`                |
-| `big_sort`    | Implementa o algoritmo turco para ordenar listas maiores                  |
-| `sort_until_three` | Move elementos para `b` até restarem 3 em `a`                        |
-| `back_to_a`   | Move os elementos de volta de `b` para `a` ordenadamente                  |
+| Function           | Description                                                               |
+|--------------------|---------------------------------------------------------------------------|
+| `sort_three`       | Sorts three elements using swaps and rotations.                           |
+| `sort_five`        | Uses `stack_b` to isolate selected elements before sorting the remaining three |
+| `big_sort`         | Implements the Turkish Algorithm for larger datasets.                     |
+| `sort_until_three` | Moves elements to `stack_b` until three elements remain in `stack_a`.     |
+| `back_to_a`        | Moves elements back from `stack_b` into their correct positions in `stack_a`. |
 
-### 🛠️ Big Sort Utils
+<h3> 🛠️ Big Sort Utilities
 
-| Função             | Descrição                                                             |
-|--------------------|----------------------------------------------------------------------|
-| `get_tar_val_a`    | Encontra o melhor lugar em `a` para inserir um valor de `b`          |
-| `get_tar_val_b`    | Encontra o melhor lugar em `b` para inserir um valor de `a`          |
-| `get_cheapest`     | Calcula qual valor tem o menor custo total para mover                |
-| `get_total`        | Soma os custos de rotação das pilhas                                 |
-| `target_dist`      | Calcula quantas rotações são necessárias para alcançar um target     |
+| Function        | Description                                                                  |
+|-----------------|------------------------------------------------------------------------------|
+| `get_tar_val_a` | Finds the ideal insertion target in `stack_a` for an element from `stack_b`. |
+| `get_tar_val_b` | Finds the ideal insertion target in `stack_b` for an element from `stack_a`. |
+| `get_cheapest`  | Selects the element with the lowest calculates movement cost.                |
+| `get_total`     | Calculates the combined rotation cost for both stacks.                       |
+| `target_dist`   | Calculates the rotations required to reach a target position.                |
 
 ### 📦 Insert Stacks
 
