@@ -241,6 +241,8 @@ Once SSH and UFW are configures, the virtual machine can be accessed remotely.
 
 **Note about port68:** Do not block this port without a specific requirement. It is associated with DHCP client traffic, and unnecessary firewall rules can interfere with network configuration.
 
+--------------------------------------------------------
+
 <h2> 8️⃣ System Monitoring Script</h2>
 The Born2BeRoot monitoring script collects information about the virtual machine and displays it periodically.
 
@@ -253,8 +255,73 @@ The script uses system commands and files to retrieve information about hardware
 
 <h3> → Monitoring metrics </h3>
 
-| Metric | Description |
-|-----------------------|
+| Metric | Description                                                                    |
+|--------|--------------------------------------------------------------------------------|
+| cpuf   | Counts physical CPU entries by searching for physical id in `/proc/cpuinfo`.   |
+| cpuv   | Counts virtual Orr logical CPU entries using information from `/proc/cpuinfo`. |
+| RAM    | Retrieves information about the system's RAM usage.                            |
+| DISK   | Retrieves information about disk space and storage usage.                      |
+| CPUL   | Displays the current CPU load.                                                 |
+| lb     | Retrieves the date and time of the last system boot.                           |
+| lvmu   | Checks whether Logical Volume Management (LVM) is being used.                  |
+| tcpc   | Counts established TCP connections.                                            |
+| ulog   | Counts the number of currently logged-in users.                                |
+| IP and MAC | Retrieves the IP and MAC addresses of the network interface.               |
+| cmd    | Counts commands executed using suo, based on the configured logs.              |
+| wall   | Broadcasts the monitoring information to logged-in terminal sessions.          |
+
+<h3> → Scrip execution </h3>
+
+The monitoring script can be executed manually using:
+`sudo /bin/sh /home/<username>/monitoring.sh`
+* Replace <username> with the account containing the script.
+* The script's actual commands and output formatting depend on its implementation.
+
+----------------------------------------------------------
+
+<h2> 9️⃣ Automating the Monitoring Script with Cron</h2>
+Cron is a time-based job scheduler that allows commands and scripts to run automatically at specified intervals.
+
+For this project, the monitoring script is scheduled to execute every 10 minutes.
+
+<h3> → Edit the root crontab</h3>
+
+* Open the root user's crontab:
+`sudo crontab -u root -e`
+
+<h3> → Schedule the monitoring script </h3>
+
+* Add the following line:
+  `*/10 * * * * /bin/sh /home/<username>/monitoring.sh`
+  - Replace <username> with the correct username.
+
+<h3> → Understand the Cron expression </h3>
+
+| Field        | Value | Meaning                    |
+|--------------|-------|----------------------------|
+| Minute       | */10  | Every 10 minutes.          |
+| Hour         | *     | Every hour                 |
+| Day of month | *     | Every day of the month.    |
+| Month        | *     | Every month.               |
+| Day of week  | *     | Every day of the week.     |
+
+<h3> → Verify the scheduled job </h3>
+
+`sudo crontab -u root -l`
+* This displays the schedule tasks for the root user.
+* The monitoring script will now run automatically every 10 minutes.
+
+<h2> 🔟 Conclusion</h2>
+
+Born2BeRoot provides practical experience with Linux system administration and security.
+
+Throughout the project, the virtual machine is configured with user and group management, SSH access, firewall rules, password policies, sudo restrictions, system monitoring and task automation.
+
+These configurations introduce essential concepts for maintaining and securing a Linux environment.
+
+
+
+
 
 
 
