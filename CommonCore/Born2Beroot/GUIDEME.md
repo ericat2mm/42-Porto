@@ -207,6 +207,19 @@ Password policies help enforce stronger passwords and define password expiration
 
 🚨 Do not replace the entire PAM configuration line blindly. Preserve the existing option and verify the configuration before testing password changes.
 
+-----------------------------------------------------
+
+<h2> 7️⃣ Connecting via SSH (NAT)</h2>
+Once SSH and UFW are configures, the virtual machine can be accessed remotely.
+<h3> → Check firewall rules </h3>
+
+`sudo ufo status verbose`
+  - This displays the firewall status and the configured rules, including allowed and denied ports.
+
+<h3> → Install network utilities </h3>
+
+`sudo apt install net_tools`
+  - This package provides classic network utilities, including `netstat`.
 
 
 
