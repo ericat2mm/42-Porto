@@ -80,6 +80,7 @@ SSH (Secure Shell) provides an encrypted connection between machines and allows 
 Make sure the directives are uncommented and that no conflicting settings override them.
 
 ✏️ /etc/ssh/sshd_config controls the SSH server.
+
 ✏️ /etc/ssh/sshd_config controls the SSH client and does not need to be modified to change the server's listening port.
 
 <h3> → Restart and verify SSH </h3>
