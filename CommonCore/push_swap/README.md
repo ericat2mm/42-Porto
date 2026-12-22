@@ -97,7 +97,7 @@ The results is fully sorted stack in ascending order, with the operation out red
 | `sort_until_three` | Moves elements to `stack_b` until three elements remain in `stack_a`.     |
 | `back_to_a`        | Moves elements back from `stack_b` into their correct positions in `stack_a`. |
 
-<h3> 🛠️ Big Sort Utilities
+<h3> 🛠️ Big Sort Utilities </h3>
 
 | Function        | Description                                                                  |
 |-----------------|------------------------------------------------------------------------------|
@@ -107,59 +107,87 @@ The results is fully sorted stack in ascending order, with the operation out red
 | `get_total`     | Calculates the combined rotation cost for both stacks.                       |
 | `target_dist`   | Calculates the rotations required to reach a target position.                |
 
-### 📦 Insert Stacks
+<h3> 📦 Insert Stacks </h3>
 
-| Função           | Descrição                                                               |
-|------------------|------------------------------------------------------------------------|
-| `create`         | Cria um nó a partir de uma string                                       |
-| `insert_to_stacks` | Insere os números em `stack_a` usando `insert_to_last`               |
-| `insert_to_last` | Insere um nó ao final da pilha                                          |
-| `free_stacks`    | Liberta a memória usada pelas pilhas                                    |
+| Function           | Description                                                            |
+|--------------------|------------------------------------------------------------------------|
+| `create`           | Creates a stack node from an input string.                             |
+| `insert_to_stacks` | Insert parsed values into `stack_a` using `insert_to_last`.            |
+| `insert_to_last`   | Adds a node to the end of a stack.                                     |
+| `free_stacks`      | Rleases the memory allocated for the stacks.                           |
 
----
+---------------------------------------------------------
 
-## 🚀 push_swap
+<h2> 🚀 Program Workflow</h2>
 
-### → `main`
+<h3> → main </h3>
 
-1. Inicializa as pilhas `stack_a` e `stack_b`.
-2. Verifica os argumentos recebidos.
-3. Processa os números, converte-os e cria a pilha.
-4. Verifica se a pilha já está ordenada.
-5. Se não estiver, chama a função `push_swap`.
+1. Initializes `stack_a` e `stack_b`.
+2. Processes the input arguments.
+3. Validates and converts the input values.
+4. Creates the initial stack.
+5. Checks whether the stack is already sorted.
+6. Calls push_swap if sorting is required.
 
-### → `push_swap`
+<h3> → push_swap </h3>
 
-- Decide entre `sort_three`, `sort_five` ou `big_sort` conforme o tamanho da `stack_a`.
+Selects the appropriate sorting strategy based on the number of elements in `stack_a`.
 
----
+* Small inputs use specialised sorting algorithms.
+* Larger inputs are handled by `big_sort`, which applies the Turkish Algorithm. 
 
-## 🔁 Operações
+---------------------------------------------------------
 
-### 🔃 Push
+<h2> 🔁 Stack Operations </h2>
+The project uses a restricted set of operations to manipulate the two stacks.
 
-| Função | Descrição |
-|--------|-----------|
-| `push` | Move o topo de uma pilha para a outra |
+<h3> → 🔃 Push Operations </h3>
 
-### 🔁 Reverse Rotate
+| Operation | Description                                        |
+|-----------|----------------------------------------------------|
+| `pa`      | Pushes the top element of `stack_b` onto `stack_a` |
+| `pb`      | Pushes the top element of `stack_a` onto `stack_b` |
 
-| Função               | Descrição                                     |
-|----------------------|----------------------------------------------|
-| `reverse_rotate`     | Move o último elemento para o topo           |
-| `reverse_rotate_both`| Aplica a operação nas duas pilhas            |
+<h3> → 🔁 Reverse Rotate Operatios </h3>
 
-### 🔄 Rotate
+| Operation | Description                                     |
+|-----------|-------------------------------------------------|
+| `rra`     | Moves the last element of `stack_a` to the top. |
+| `rrb`     | Moves the last element of `stack_b` to the top. |
+| `rrr`     | Performs rra and rrb simultaneously.            |
 
-| Função         | Descrição                                     |
-|----------------|----------------------------------------------|
-| `rotate`       | Move o primeiro elemento para o fim           |
-| `rotate_both`  | Aplica a rotação nas duas pilhas              |
+<h3> → 🔄 Rotate Operations </h3>
 
-### 🔁 Swap
+| Operation | Description                                     |
+|-----------|-------------------------------------------------|
+| `ra`      | Moves the last element of `stack_a` to the top. |       
+| `rb`      | Moves the last element of `stack_b` to the top. |
+| `rr`      | Performs `ra` and `rb` simultaneously.          |
 
-| Função | Descrição                                  |
-|--------|---------------------------------------------|
-| `swap` | Troca os dois primeiros elementos da pilha |
+<h3> → 🔁 Swap Operations </h3>
 
----
+| Operation | Description                                |
+|-----------|--------------------------------------------|
+| `sa`      | Swaps the first two elements of `stack_a`. |
+| `sb`      | Swaps the first two elements of `stack_b`. |
+| `ss`      | Performs `sa` and `sb` simultaneously.     |
+
+----------------------------------------------------------
+
+<h2> 🛠️ Skills Developed</h2>
+
+* Algorithm design and optimization.
+* data structures and linked-list manipulation.
+* Stack operations and movement cost calculation.
+* Input parsing and error handling.
+* Memory management in C.
+* Problem-solving under strict constraints.
+* Complexity awareness and performance optimization.
+
+----------------------------------------------------------
+
+<h2>💡 Key Takeaways </h2>
+
+The **push_swap** project demonstrate how algorithmic strategy and operation cost analysis can significantly improve sorting efficiency under strict constraints.
+
+It combines data structure manipulation, mathematical reasoning and low-level programming to produce an optimised sorting solution.
