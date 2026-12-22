@@ -219,10 +219,42 @@ Once SSH and UFW are configures, the virtual machine can be accessed remotely.
 <h3> → Install network utilities </h3>
 
 `sudo apt install net_tools`
-  - This package provides classic network utilities, including `netstat`.
+- This package provides classic network utilities, including `netstat`.
 
+<h3> → Check listening network connections </h3>
 
+`sudo netstat -tulpn`
+- This displays listening TCP and UDP sockets, along with associated processes when permissions allow.
+- Check that the SSH service is listening on port 4242.
 
+<h3> → Check the virtual machine IP address </h3>
+
+`hostname -I`
+- This displays the IP addresses assigned to the machine.
+
+<h3> → Connect through SSH </h3>
+
+`ssh <username>@<IP> -p 4242`
+- Replace <username> and <IP> with appropriate values.
+
+**NAT configuration note:** When the virtual machine uses NAT networking, the hypervisor may require port forwarding. In that case, the SSH client may need to connect to the host machine's IP address and the forwarded host port instead of the virtual machine's private IP address.
+
+**Note about port68:** Do not block this port without a specific requirement. It is associated with DHCP client traffic, and unnecessary firewall rules can interfere with network configuration.
+
+<h2> 8️⃣ System Monitoring Script</h2>
+The Born2BeRoot monitoring script collects information about the virtual machine and displays it periodically.
+
+The script uses system commands and files to retrieve information about hardware, memory, storage, network activity and user activity.
+
+<h3> → System architecture </h3>
+
+`arch=$(name -a)`
+* Retrieves general information about the system architecture and kernel.
+
+<h3> → Monitoring metrics </h3>
+
+| Metric | Description |
+|-----------------------|
 
 
 
