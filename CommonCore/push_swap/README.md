@@ -184,6 +184,9 @@ The project uses a restricted set of operations to manipulate the two stacks.
 * Problem-solving under strict constraints.
 * Complexity awareness and performance optimization.
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/f39acd80-0753-44b6-ac27-1d22996dba9d" />
+
+
 ----------------------------------------------------------
 
 <h2>💡 Key Takeaways </h2>
