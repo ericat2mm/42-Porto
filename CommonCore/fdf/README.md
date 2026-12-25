@@ -1,50 +1,103 @@
-# FDF - Visualização de Mapas 3D
+<h1 align="center">🗺️ FDF - Wireframe Map Visualization </h1>
+<p align="center"> 3D map visualisation using a graphical interface built with the MiniLibX library. </p>
 
-## 📋 Objetivo
+The interface reads a map file containing elevation values and transforms it into a 3D wireframe representation using isometric projection. The map is rendered inside a graphical window, allowing the user to interact with it through movement and zoom controls.
 
-O **FDF** é um projeto que tem como objetivo criar um visualizador 3D de mapas a partir de um arquivo com coordenadas. A visualização do mapa será feita utilizando uma projeção isométrica, renderizada em uma janela gráfica com a **MiniLibX**, permitindo a visualização e interação com o mapa.
+--------------------------------------------------------
+<h2> 🎯 Project Objetives </h2>
 
----
+* Parse map files containing elevation coordinates.
+* Represent map data using a coordinate matrix.
+* Transform 3D coordinates into 2D screen matrix.
+* Render wireframe maps using Bresenham's line algorithm.
+* Implement an isometric projection.
+* Create a graphical interface using MiniLibX.
+* Add interactive translation and zoom controls.
 
-## 🚀 Funcionalidades
+--------------------------------------------------------
 
-- **Visualização de Mapa em 3D:** Exibe o mapa com projeção isométrica.
-- **Desenho de Linhas:** Utiliza o algoritmo de **Bresenham** para desenhar as linhas entre os pontos.
-- **Interatividade:** Suporte a movimentos e zoom do mapa.
-- **Gestão de Janela:** Implementação da interface gráfica utilizando a MiniLibX.
+<h2> 🚀 Features </h2>
 
----
+* 3D Wireframe Visualization
+  - Displays elevation maps as a 3D wireframe.
+* Isometric Projection
+  - Converts 3D coordinaates into a 2D representation.
+* Line Rendering
+  - Connects neighbouring map points using Bresenham's algorithm.
+* Zoom Control
+  - Allows the user to zoom in and out.
+* Graphical Interface
+  - Renders the map inside a MiniLibX window.
 
-## ⚙️ Funcionalidades da MiniLibX
+--------------------------------------------------------
 
-- **Funções de Inicialização:**
-  - `mlx_init()`: Inicializa a biblioteca **MiniLibX**.
-  - `mlx_new_window()`: Cria uma nova janela.
-  - `mlx_destroy_window()`: Destrói a janela.
+<h2> ⚙️ Technologies </h2>
 
-- **Funções de Imagem:**
-  - `mlx_new_image()`: Cria uma nova imagem.
-  - `mlx_get_data_addr()`: Obtém o endereço de memória da imagem.
-  - `mlx_put_image_to_window()`: Coloca a imagem na janela.
+* Language: C
+* Graphic Library: MiniLibX
+* Mathematics: Trigonometry and geometric transformations
+* Algorithms: Bresenham's Line Algorithm
+* System: UNIX/Linux
 
-- **Funções de Texto:**
-  - `mlx_string_put()`: Coloca uma string na janela.
+--------------------------------------------------------
 
-- **Ganchos de Eventos:**
-  - `mlx_loop_hook()`: Conecta funções ao loop de eventos.
-  - `mlx_loop()`: Executa o loop de eventos.
+<h2> 🖥️ MiniLibx</h2>
+MiniLibX is a lightweight graphical library used to create windows, render mages and handle graphical events.
 
----
+<h3> Window Management</h3>
 
-## 🛠️ Etapas do Projeto
+| Function               | Description                              |
+|------------------------|------------------------------------------|
+| `mlx_init()`           | Initialises the graphical connection.    |
+| `mlx_new_window()`     | Creates a new graphical window.          |
+| `mlx_destroy_window()` | Destroys the graphical window.           |
 
-1. **Compreender a Biblioteca MiniLibX:** Entender as funções essenciais para criar a janela e manipular imagens.
-2. **Leitura de Arquivo:** Processar o arquivo de entrada para obter as coordenadas do mapa.
-3. **Desenho de Linhas (Algoritmo de Bresenham):** Usar o algoritmo para desenhar linhas entre pontos.
-4. **Projeção Isométrica:** Aplicar a transformação para uma visualização 3D.
-5. **Implementação de Translação e Zoom:** Permitir movimentos e zoom no mapa.
+<h3> Image Management</h3>
 
----
+| Function                    | Description                                               |
+|-----------------------------|-----------------------------------------------------------|
+| `mlx_new_image()`           | Creates an image buffer.                                  |
+| `mlx_get_data_addr()`       | Retrieves the image memory address and pixel information. |
+| `mlx_put_image_to_window()` | Displays an image inside the graphical window.            |
+
+<h3> Text Rendering</h3>
+
+| Function                    | Description                                               |
+|-----------------------------|-----------------------------------------------------------|
+| `mlx_string_put()`          | Displays text inside the window.                          |
+
+<h3> Event Handling</h3>
+
+| Function          | Description                                               |
+|-------------------|-----------------------------------------------------------|
+| `mlx_loop_hook()` | Registers a function to be called during the event loop.  |
+| `mlx_loop()`      | Starts the graphical event loop.                          |
+
+--------------------------------------------------------
+
+<h2>🧭 Project Workflow</h2>
+
+1. MiniLibx Setup
+   * Initialize the graphical connection.
+   * Create the window and image buffer.
+   * Prepare the event loop.
+2. Map Parsing
+   * Read the input file.
+   * Extract elevation values.
+   * Store the map data in a coordinate matrix.
+3. Coordinate Transformation
+   * Convert grid coordinates into 3D points.
+   * Apply the isometric projection.
+   * Calculate the final screen positions.
+4. Wireframe Rendering
+   * Connect neighbouring points horizontally and vertically.
+   * Draw the lines Bresenham's algorithm.
+5. User Interaction
+   * Handle keyboard events.
+   * Apply translation and zoom.
+   * Redraw the map after changes.
+
+--------------------------------------------------------
 
 ## 🔢 Algoritmo de Bresenham
 
