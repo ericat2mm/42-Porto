@@ -99,79 +99,124 @@ MiniLibX is a lightweight graphical library used to create windows, render mages
 
 --------------------------------------------------------
 
-## 🔢 Algoritmo de Bresenham
+<h2>📐 Isometric Projection</h2>
 
-O algoritmo de **Bresenham** é utilizado para desenhar linhas entre os pontos do mapa de forma eficiente:
+Isometric is a geometric transformation used to represent a three-dimensional object on a two-dimensional surface.
 
-1. **Cálculos:**
-   - `Δx = x2 − x1`
-   - `Bigger = max(Δx, Δy)`
-   - `P_a = Δx / Bigger`
-   - `P_b = Δy / Bigger`
+Each map points contais three coordinates:
 
-2. **Desenho de Linha:** 
-   - Continuar somando `P_a` e `P_b` aos pontos iniciais até alcançar o ponto final.
+* **X** - Horizontal position
+* **Y** - Vertical position
+* **Z** - Elevation
 
----
+The projection transforms the original coordinates into screen coordinates using trigonometric calculations.
 
-## 🗺️ Projeção Isométrica
+A common isometric transformation is:
 
-A projeção isométrica é uma transformação que rotaciona os pontos 3D para exibição 2D, aplicando rotações nos eixos **X** e **Y**. A rotação no eixo **Z** é descartada.
-
-- **Rotação de 35.264°** no eixo **X**.
-- **Rotação de 45°** no eixo **Y**.
-
-Função de transformação isométrica:
-
-```c
-void isometric(t_point *dot, double angle) {
-  dot->x = (dot->x - dot->y) * cos(angle);
-  dot->y = (dot->x + dot->y) * sin(angle) - dot->z;
-}
 ```
-→ Projeção de ponto
-Calculate for each point:
-x(2D) = x'− z′
-y(2D) = y' - z′
-
-→ Draw map
-- To print the map centered in the middle of the window, we need to subtract half of the map's width from x and half of the map's height from y
-
-```c
-void draw(t_point **matrix, t_fdf *data)
+void isometric(t_point *dot, double angle) 
 {
-  int y;
-  int x;
+  double x;
+  double y;
 
-  y = 0;
-  while (matrix[y])
-  {
-    x = 0;
-    while (1)
-    {
-      if (matrix[y + 1)
-        draw_line(matrix[x][y], matrix[y+1][x], data);
-      if (!matrix[y][x].is_last)
-        draw_line(matrix[y][x], matrix[y][x+1], data);
-      if (matrix[y][x].is_last)
-        break ;
-      x++;
-    }
-    y++;
-}
-push_image_to_window(dat
-menu(data);
+  x = dot->x;
+  y = dot->y;
+  dot->x = (x - y) * cos(angle);
+  dot->y = (x + y) * sin(angle) - dot->z;
 }
 ```
 
-→ Translation
-- Add two variables to the structure: direction y and direction x
+This angle is commonly set to approximately 30 degrees.
 
-`a→x += WIN_WIDTH / 2 + x_translate;`
-`b→x += WIN_WIDTH / 2 + x_translate;`
-`a→y += WIN_HEIGHT / 2 + y_translate;`
-`b→y += WIN_HEIGHT / 2 + y_translate;`
+The elevation value z affects the vertical position of the point, creating the visual depth of the map.
 
-→ Zoom
-- The same applies to zoom.
-Choose a pair of keys that, whenever pressed, will increase or decrease the zoom factor mentioned earlier, depending on whether you want to zoom in or out.
+-------------------------------------------------------------
+
+<h2>🔢 Bresenham's Line Algorithm</h2>
+
+Bresenham's algorithm is used to draw straight lines between two points efficiently.
+
+It determines which pixels should be drawn to approximate a line between the starting and ending coordinates.
+
+<h3> Main Calculations</h3>
+
+```
+dx = abs(x2 - x1);
+dy = abs(y2 - y1);
+```
+
+The algorithm calculates the horizontal and vertical distances and determines the direction of movement along each axis.
+
+<h3>Drawing Process</h3>
+
+1. Calculate the diferences between the starting and ending coordinates.
+2. Determine the direction of movement.
+3. Initialize the error value.
+4. Draw the current pixel.
+5. Update the coordinates and error value.
+6. Continue until the endpoint is reached.
+
+This process is repeated for each pair of neighbouring map points, generating the complete wireframe structure.
+
+----------------------------------------
+
+<h2>🗺️ Map Rendering</h2>
+The map is represented as a matrix of points.
+
+Each point is projected into 2D screen coordinates before being connected to its neighbouring points.
+
+The rendering process connects:
+
+* **Horizontal neighbours** - Points belonging to the same row.
+* **Vertical neighbours** - Points belonging to consecutive rows.
+
+The resulting lines form the wireframe representation of the map.
+
+To center the map inside the window, screen coordinates are adjusted using the window dimensions and translation offsets.
+
+----------------------------------------
+
+<h2> 🎮 Translation and Zoom</h2>
+<h3> Translation</h3>
+
+Translation allows the user to move the map horizontally and vertically without modifying its original coordinates.
+
+```
+screen_x += WIN_WIDTH / 2 + x_translate;
+screen_y += WIN_HEIGHT / 2 + y_translate;
+```
+
+The translation offsets control the map's position inside the graphical window.
+
+<h3>Zoom</h3>
+Zoom changes the scale of the map by multiplying the projected coordinates by a zoom factor.
+
+```
+screen_x *= zoom;
+screen_y *= zoom;
+```
+
+Increasing the zoom factor enlarges the map, while decreasing it makes the map smaller.
+
+Keyboard controls can be used to adjust the zoom factor and translation offsets interactively.
+
+-------------------------------------------------
+
+<h2>🛠️ Skills Developed</h2>
+
+* Parsing and processing structured map data
+* Working with 2D and 3D coordinate systems
+* Geometric transformations and isometric projection
+* Trigonometry and mathematical calculations
+* Line-drawing algorithms
+* Graphics programming with MiniLibX
+* Event handling and keyboard interaction
+* Memory management in C
+
+--------------------------------------------------
+
+<h2>💡 Key Takeaways</h2>
+
+The FDF project combines mathematical concepts, low-level programming and graphical rendering to transform elevation data into an interactive 3D wireframe visualization.
+
+It provides practical experience with coordinate systems, projection techniques, drawing algorithms and graphical event management in C.
